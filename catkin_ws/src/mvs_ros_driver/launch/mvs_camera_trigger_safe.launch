@@ -1,0 +1,37 @@
+<launch>
+  <!-- Safe MVS camera trigger launch file -->
+  
+  <!-- Parameters -->
+  <arg name="config_file" default="$(find mvs_ros_driver)/config/left_camera_trigger.yaml" />
+  <arg name="use_rviz" default="true" />
+  
+  <!-- Camera driver node with wrapper script -->
+  <node 
+    pkg="mvs_ros_driver"
+    type="run_camera_safe.sh"
+    name="mvs_camera_trigger"
+    args="$(arg config_file)"
+    respawn="false"
+    respawn_delay="5"
+    output="screen"
+    required="true">
+    
+    <!-- Set environment variables for stability -->
+    <env name="MALLOC_CHECK_" value="1" />
+    <env name="MALLOC_PERTURB_" value="1" />
+    <env name="LD_LIBRARY_PATH" value="/lib/aarch64-linux-gnu:/usr/lib/aarch64-linux-gnu:$(env LD_LIBRARY_PATH)" />
+  </node>
+  
+  <!-- Optional RViz visualization -->
+  <group if="$(arg use_rviz)">
+    <node 
+      pkg="rviz"
+      type="rviz"
+      name="rviz"
+      args="-d $(find mvs_ros_driver)/rviz_cfg/mvs_camera.rviz"
+      required="false"
+      respawn="false"
+    />
+  </group>
+
+</launch>

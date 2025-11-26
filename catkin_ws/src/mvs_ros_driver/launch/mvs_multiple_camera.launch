@@ -1,0 +1,28 @@
+<launch>
+  <node 
+    pkg="mvs_ros_driver"
+    type="grabImgWithTrigger"
+    name="left_camera"
+    args="$(find mvs_ros_driver)/config/left_camera_trigger.yaml"
+    respawn="true"
+    output="screen">
+    <env name="MVCAM_COMMON_RUNENV" value="/opt/MVS/lib"/>
+  </node>
+  <node 
+    pkg="mvs_ros_driver"
+    type="grabImgWithTrigger"
+    name="right_camera"
+    args="$(find mvs_ros_driver)/config/right_camera_trigger.yaml"
+    respawn="true"
+    output="screen">
+    <env name="MVCAM_COMMON_RUNENV" value="/opt/MVS/lib"/>
+  </node>
+ <node 
+    pkg="rviz"
+    type="rviz"
+    name="rviz"
+    args="-d $(find mvs_ros_driver)/rviz_cfg/mvs_camera.rviz"
+  />
+      launch-prefix="gdb -ex run --args"
+
+</launch>
